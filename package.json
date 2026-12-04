@@ -1,9 +1,10 @@
 {
   "name": "web-scraping",
   "version": "1.0.0",
-  "description": "Simple Black Friday web scraping practice project using Node.js, Playwright, Cheerio, and MongoDB",
+  "description": "Black Friday web scraping project using Node.js, Playwright, Cheerio, and MongoDB",
   "main": "src/index.js",
   "type": "module",
+  "license": "MIT",
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js"

@@ -1,12 +1,11 @@
 import { validateConfig } from './config/env.js';
-import { connectDB, closeDB } from './db/db.js';
+import { connectDB, closeDB } from './config/db.js';
 import { runScrapeJob, startScrapeCron } from './jobs/scrape.job.js';
 
 async function main() {
   validateConfig();
   await connectDB();
 
-  // Run once on startup, then automatically every 15 minutes
   await runScrapeJob();
   const task = startScrapeCron();
 
@@ -16,12 +15,11 @@ async function main() {
     process.exit(0);
   };
 
-  process.on('SIGINT', shutdown);
-  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown); // Handle Ctrl+C
+  process.on('SIGTERM', shutdown); // Handle docker stop and other termination signals
 }
 
 main().catch(async (error) => {
   console.error('Fatal error:', error.message);
-  await closeDB().catch(() => {});
   process.exit(1);
 });
