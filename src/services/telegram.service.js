@@ -5,9 +5,13 @@ import { escapeHtml } from '../utils/escapeHtml.js';
 export async function sendDealAlert(product) {
   const discountText = product.discount ? ` (SALE: ${product.discount}%)` : '';
   const oldPriceText = product.oldPrice ? ` (OLD PRICE: ${product.oldPrice} EGP)` : '';
-  const text = `🔥 <b>${escapeHtml(product.name)}</b>\n${product.price} EGP${discountText}${oldPriceText} SAVE: ${product.oldPrice - product.price} EGP\n${product.image}\n${product.url}`;
+  const text =
+    `🔥 <b>${escapeHtml(product.name)}</b>\n` +
+    `💰 ${product.price} EGP${discountText}\n` +
+    `❌ ${oldPriceText} SAVE: ${product.oldPrice - product.price} EGP\n` +
+    `🔗 <a href="${product.url}">View Product</a>`;
 
-  const endpoint = `https://api.telegram.org/bot${config.telegramBotToken}/sendMessage`;
+  const endpoint = `https://api.telegram.org/bot${config.telegramBotToken}/sendPhoto`;
 
   try {
     const response = await fetch(endpoint, {
@@ -15,7 +19,8 @@ export async function sendDealAlert(product) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: config.telegramChatId,
-        text,
+        caption: text,
+        photo: product.image,
         parse_mode: 'HTML',
       }),
     });
