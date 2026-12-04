@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { config } from '../config/env.js';
-import { launchBrowser } from '../browser/playwright.js';
+import { launchBrowser, closeBrowser } from '../browser/playwright.js';
 import { scrapeSigma } from '../scrapers/sigma.scraper.js';
 import { scrapeElNekhely } from '../scrapers/elnekhely.scraper.js';
 import { scrape2B } from '../scrapers/2b.scraper.js';
@@ -15,9 +15,6 @@ const scrapers = [
 
 let isRunning = false;
 
-/**
- * Run all store scrapers once, save products to MongoDB, and send deal alerts.
- */
 export async function runScrapeJob() {
   if (isRunning) {
     console.log('Scrape job is already running, skipping...');
@@ -58,15 +55,12 @@ export async function runScrapeJob() {
   } catch (error) {
     console.error('Scrape job failed:', error.message);
   } finally {
-    if (browser) await browser.close();
+    await closeBrowser(browser);
     isRunning = false;
   }
 }
 
-/**
- * Schedule the scrape job to run every 15 minutes.
- */
 export function startScrapeCron() {
-  console.log('Cron job scheduled: running every 15 minutes (*/15 * * * *)');
+  console.log('Cron job scheduled: running every 15 minutes');
   return cron.schedule('*/15 * * * *', runScrapeJob);
 }

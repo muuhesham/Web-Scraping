@@ -7,7 +7,6 @@
 ## Tech Stack
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
 ![Cheerio](https://img.shields.io/badge/Cheerio-E88C1F?style=for-the-badge&logo=cheerio&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
@@ -21,9 +20,7 @@
 
 - Rendering dynamic pages and extracting HTML with **Playwright**
 - Parsing HTML and selecting elements with **Cheerio**
-- Cleaning price strings and calculating discount percentages
 - Scheduling recurring scraping jobs every 15 minutes with **node-cron**
-- Saving and updating scraped items in **MongoDB** using **Mongoose** (`upsert`)
 - Sending deal notifications through the **Telegram Bot API**
 - Keeping a clean, separated folder structure reusable for any scraping project
 
@@ -34,19 +31,18 @@
 ```text
 src/
 ├── config/
-│   └── env.js               # Loads environment variables using dotenv
+│   ├── db.js                # Connects and disconnects MongoDB
+│   └── env.js               # Loads and validates environment variables
 ├── db/
-│   └── db.js                # Connects and disconnects MongoDB
-├── models/
-│   └── product.model.js     # Mongoose Product schema
+│   └── productModel.js      # Mongoose Product schema
 ├── browser/
 │   └── playwright.js        # Launches Playwright and fetches rendered HTML
 ├── parsers/
 │   └── product.parser.js    # Price parsing and discount calculation helpers
 ├── scrapers/
-│   ├── sigma.scraper.js     # Sigma Computer scraper
-│   ├── elnekhely.scraper.js # El Nekhely Technology scraper
-│   └── 2b.scraper.js        # 2B scraper
+│   ├── sigma.scraper.js     
+│   ├── elnekhely.scraper.js 
+│   └── 2b.scraper.js        
 ├── services/
 │   ├── product.service.js   # Saves/updates products in MongoDB
 │   └── telegram.service.js  # Sends Telegram deal notifications
@@ -77,8 +73,6 @@ TELEGRAM_CHAT_ID=your_chat_id_here
 MIN_DISCOUNT_PERCENT=20
 HEADLESS=true
 ```
-
-> **Telegram is required** to receive deal alerts: create a bot via `@BotFather` for `TELEGRAM_BOT_TOKEN`, message the bot, and read your `chat.id` from `https://api.telegram.org/bot<TOKEN>/getUpdates`.
 
 ### 3. Run the scraper
 
