@@ -5,12 +5,9 @@ import { calculateDiscount, parsePrice } from "../parsers/product.parser.js";
 const SOURCE = "Sigma Computer";
 const BASE_URL = "https://www.sigma-computer.com";
 const URLS = [
-  `${BASE_URL}/en/category/9f5039de-5c80-46f3-9fe4-6e8f94189b8c`, // Laptops
+  `${BASE_URL}/en/category/9f5039de-5c80-46f3-9fe4-6e8f94189b8c`,
 ];
 
-/**
- * Scrape Black Friday / discounted laptops from Sigma Computer.
- */
 export async function scrapeSigma(browser) {
   const products = [];
 

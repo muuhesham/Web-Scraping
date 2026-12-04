@@ -1,13 +1,11 @@
 import { config } from '../config/env.js';
+import { escapeHtml } from '../utils/escapeHtml.js';
 
-function escapeHtml(text) {
-  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
 
 export async function sendDealAlert(product) {
   const discountText = product.discount ? ` (SALE: ${product.discount}%)` : '';
   const oldPriceText = product.oldPrice ? ` (OLD PRICE: ${product.oldPrice} EGP)` : '';
-  const text = `🔥 <b>${escapeHtml(product.name)}</b>\n${product.price} EGP${discountText}${oldPriceText}\n${product.image}\n${product.url}`;
+  const text = `🔥 <b>${escapeHtml(product.name)}</b>\n${product.price} EGP${discountText}${oldPriceText} SAVE: ${product.oldPrice - product.price} EGP\n${product.image}\n${product.url}`;
 
   const endpoint = `https://api.telegram.org/bot${config.telegramBotToken}/sendMessage`;
 

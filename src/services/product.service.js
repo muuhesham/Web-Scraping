@@ -6,4 +6,10 @@ export async function saveProduct(product) {
     { $set: product },
     { upsert: true }
   );
-}
+};
+
+export async function getProduct(product) {
+  return Product.findOne({ source: product.source, sourceId: product.sourceId });
+};
+
+
