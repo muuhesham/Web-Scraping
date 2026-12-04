@@ -4,12 +4,9 @@ import { calculateDiscount, parsePrice } from "../parsers/product.parser.js";
 
 const SOURCE = "El Nekhely Technology";
 const URLS = [
-  "https://www.elnekhelytechnology.com/index.php?route=product/special", // Special Offers
+  "https://www.elnekhelytechnology.com/index.php?route=product/special",
 ];
 
-/**
- * Scrape special offers from El Nekhely Technology.
- */
 export async function scrapeElNekhely(browser) {
   const products = [];
 
